@@ -718,10 +718,10 @@ function render() {
     photoTd.className = "photo-cell";
 
     const photoInput = document.createElement("input");
-    photoInput.type = "file";
-    photoInput.accept = "image/*";
-    photoInput.setAttribute("capture", "environment");
-    photoInput.setAttribute("aria-label", "Take or choose a photo");
+photoInput.type = "file";
+photoInput.accept = "image/*";
+photoInput.removeAttribute("capture");
+photoInput.setAttribute("aria-label", "Choose a photo or take a picture");
 
     const photoButton = document.createElement("button");
     photoButton.type = "button";
