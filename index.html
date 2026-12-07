@@ -755,7 +755,7 @@ async function handlePhotoSelection(input) {
     const compressed = await compressPhoto(file);
 
     pendingPhotos.set(rec.id, compressed);
-
+    rec.photoPreview = compressed;
     dirty.add(rec.id);
 
     persist();
@@ -781,12 +781,32 @@ cameraInput.addEventListener("change", () => {
   handlePhotoSelection(cameraInput);
 });
 
+// Show existing or newly selected photo preview
+const preview = document.createElement("img");
+
+preview.style.width = "90px";
+preview.style.height = "90px";
+preview.style.objectFit = "cover";
+preview.style.borderRadius = "8px";
+preview.style.display = "block";
+preview.style.marginTop = "8px";
+
+if (rec.photoPreview) {
+  preview.src = rec.photoPreview;
+} else if (rec.photoUrl) {
+  preview.src = rec.photoUrl;
+}
+
+if (preview.src) {
+  photoTd.appendChild(preview);
+}
+
 photoTd.appendChild(photoInput);
 photoTd.appendChild(cameraInput);
 photoTd.appendChild(albumButton);
 photoTd.appendChild(cameraButton);
 
-    tr.appendChild(photoTd);
+tr.appendChild(photoTd);
 
     // =====================================
     // INDIVIDUAL SAVE BUTTON
