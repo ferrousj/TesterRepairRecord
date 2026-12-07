@@ -46,10 +46,41 @@
   td.del button:hover { color: var(--warn); }
   .empty { padding: 28px; text-align: center; color: var(--muted); }
   footer { margin-top: 10px; color: var(--muted); }
+
+  #loginScreen {
+    max-width: 350px;
+    margin: 100px auto;
+    padding: 30px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    text-align: center;
+}
+
+#loginScreen input {
+    width: 100%;
+    padding: 10px;
+    margin: 15px 0;
+}
+
+#loginScreen button {
+    width: 100%;
+    background: var(--accent);
+    color: white;
+}
+  
 </style>
 </head>
 <body>
+<div id="loginScreen">
+    <h2>Tester Repair Record</h2>
+    <input type="password" id="passwordInput"
+           placeholder="Enter password">
+    <button id="loginButton">Login</button>
+    <p id="loginMessage"></p>
+</div>
 
+<div id="dashboard" style="display:none;">
 <header>
   <div>
     <h1>Tester Repair Record</h1>
@@ -87,7 +118,39 @@
   // Paste your Google Apps Script Web App URL here.
   const API_URL = "https://script.google.com/macros/s/AKfycbybK2uYQju6XGH_Ix03EBr3XfaGd8O0_60LUxWvISkr9V530w6YcQlQcgA99soqg7uy/exec";
   // =======================
+  // ===== PASSWORD LOGIN =====
 
+async function login() {
+    const password = $("passwordInput").value;
+    const message = $("loginMessage");
+
+    const formData = new URLSearchParams();
+    formData.append("password", password);
+
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            $("loginScreen").style.display = "none";
+            $("dashboard").style.display = "block";
+
+            restore();
+            render();
+            refresh(false);
+        } else {
+            message.textContent = "Incorrect password!";
+        }
+    } catch (error) {
+        message.textContent = "Login failed. Please try again.";
+    }
+}
+$("loginButton").addEventListener("click", login);
+// =========================
   const FIELDS = ["date", "phenomenon", "cause", "countermeasure", "time", "solver", "remarks"];
   const TEXT_FIELDS = FIELDS.slice(1);
   const STORE = "testerRepairTeam";
@@ -230,9 +293,9 @@
   // Pick up other people's rows when returning to this tab.
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(true); });
 
-  restore();
-  render();
-  refresh(false);   // load the sheet as soon as the page opens
 </script>
+
+</div> <!-- End dashboard -->
+
 </body>
 </html>
