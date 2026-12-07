@@ -173,6 +173,28 @@
     min-height: 20px;
   }
 
+  .date-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+.date-search input {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.date-search button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
 </style>
 </head>
 
@@ -206,6 +228,12 @@
     <div class="sub" id="count"></div>
   </div>
 
+<div class="date-search">
+  <label for="dateSearch">Search by date:</label>
+  <input type="date" id="dateSearch" onchange="filterByDate()">
+  <button type="button" onclick="clearDateSearch()">Clear</button>
+</div>
+
   <div class="actions">
     <button id="add">Add row</button>
     <button id="refresh">Refresh</button>
@@ -234,7 +262,7 @@
         <th>Date</th>
         <th>Abnormal phenomenon</th>
         <th>Cause analysis</th>
-        <th>Countermeasures</th>
+        <th>Counter measures</th>
         <th>Processing time</th>
         <th>Solver</th>
         <th>Remarks</th>
@@ -375,7 +403,7 @@ async function login() {
     restore();
 
     render();
-
+    filterByDate();
     // Load records from Google Sheets.
 
     await refresh(false);
@@ -489,7 +517,6 @@ function grow(el) {
 
 }
 
-
 // Generate local date without UTC date shifting.
 
 function localDate() {
@@ -503,7 +530,6 @@ function localDate() {
   return `${year}-${month}-${day}`;
 
 }
-
 
 // Create blank record.
 
@@ -965,6 +991,26 @@ document.addEventListener("visibilitychange", () => {
 });
 
 
+function filterByDate() {
+  const selectedDate = document.getElementById("dateSearch").value;
+  const rows = document.querySelectorAll("#rows tr");
+
+  rows.forEach(row => {
+    const dateInput = row.querySelector('input[type="date"]');
+
+    if (!dateInput) return;
+
+    row.style.display =
+      selectedDate === "" || dateInput.value === selectedDate
+        ? ""
+        : "none";
+  });
+}
+
+function clearDateSearch() {
+  document.getElementById("dateSearch").value = "";
+  filterByDate();
+}
 // ==================================================
 // END
 // ==================================================
