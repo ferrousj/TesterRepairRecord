@@ -1,50 +1,144 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tester Repair Record</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
   :root {
     --bg: #e9ecee; --panel: #ffffff; --ink: #1d2730; --muted: #5d6b76; --line: #c9d1d7;
     --head: #24323d; --head-ink: #f2f5f7; --accent: #0f6b78; --accent-ink: #ffffff;
     --warn: #b4531a; --ok: #2f7d4f; --focus: #e0a100;
   }
+
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #151b20; --panel: #1e272e; --ink: #e6ebef; --muted: #98a6b1; --line: #36434d;
       --head: #0f1519; --accent: #3fb0c0; --accent-ink: #0b1418; --warn: #e58a4f; --ok: #5dc185;
     }
   }
+
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { background: var(--bg); color: var(--ink); font: 14px/1.45 "IBM Plex Sans", system-ui, sans-serif; padding: 20px; }
-  header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; margin-bottom: 16px; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 14px/1.45 "IBM Plex Sans", system-ui, sans-serif;
+    padding: 20px;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
   h1 { margin: 0; font-size: 22px; font-weight: 600; }
   .sub { color: var(--muted); margin-top: 2px; }
   .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  button { font: inherit; font-weight: 500; cursor: pointer; padding: 8px 14px; border-radius: 4px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+
+  button {
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 8px 14px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--ink);
+  }
+
   button:hover { border-color: var(--accent); }
   button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   button:disabled { opacity: .55; cursor: wait; }
-  button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+  button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+  }
+
   #status { min-height: 20px; margin-bottom: 8px; font-weight: 500; }
-  #status.ok { color: var(--ok); } #status.err { color: var(--warn); }
-  .wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
-  table { border-collapse: collapse; width: 100%; min-width: 1100px; table-layout: fixed; }
-  th { background: var(--head); color: var(--head-ink); text-align: left; font-weight: 500; padding: 10px 8px; border-right: 1px solid rgba(255,255,255,.12); }
-  td { padding: 0; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); vertical-align: top; }
+  #status.ok { color: var(--ok); }
+  #status.err { color: var(--warn); }
+
+  .wrap {
+    overflow-x: auto;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 1100px;
+    table-layout: fixed;
+  }
+
+  th {
+    background: var(--head);
+    color: var(--head-ink);
+    text-align: left;
+    font-weight: 500;
+    padding: 10px 8px;
+    border-right: 1px solid rgba(255,255,255,.12);
+  }
+
+  td {
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    vertical-align: top;
+  }
+
   td:last-child, th:last-child { border-right: 0; }
   tr.unsaved td:first-child { box-shadow: inset 4px 0 0 var(--warn); }
-  td input, td textarea { width: 100%; border: 0; background: transparent; color: inherit; font: inherit; padding: 8px; resize: none; display: block; min-height: 38px; }
-  td input:focus, td textarea:focus { background: color-mix(in srgb, var(--accent) 9%, transparent); }
-  col.c-date { width: 140px; } col.c-time { width: 110px; } col.c-solver { width: 120px; } col.c-del { width: 44px; }
+
+  td input, td textarea {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    padding: 8px;
+    resize: none;
+    display: block;
+    min-height: 38px;
+  }
+
+  td input:focus, td textarea:focus {
+    background: color-mix(in srgb, var(--accent) 9%, transparent);
+  }
+
+  col.c-date { width: 140px; }
+  col.c-time { width: 190px; }
+  col.c-solver { width: 120px; }
+  col.c-del { width: 44px; }
+
   td.del { text-align: center; vertical-align: middle; }
-  td.del button { border: 0; background: none; color: var(--muted); padding: 6px 10px; font-size: 18px; line-height: 1; }
+
+  td.del button {
+    border: 0;
+    background: none;
+    color: var(--muted);
+    padding: 6px 10px;
+    font-size: 18px;
+    line-height: 1;
+  }
+
   td.del button:hover { color: var(--warn); }
+
   .empty { padding: 28px; text-align: center; color: var(--muted); }
+
   footer { margin-top: 10px; color: var(--muted); }
 
   #loginScreen {
@@ -55,37 +149,63 @@
     border: 1px solid var(--line);
     border-radius: 8px;
     text-align: center;
-}
+  }
 
-#loginScreen input {
+  #loginScreen input {
     width: 100%;
     padding: 10px;
     margin: 15px 0;
-}
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+  }
 
-#loginScreen button {
+  #loginScreen button {
     width: 100%;
     background: var(--accent);
     color: white;
-}
-  
+  }
+
+  #loginMessage {
+    color: var(--warn);
+    min-height: 20px;
+  }
+
 </style>
 </head>
+
 <body>
+
+<!-- LOGIN SCREEN -->
+
 <div id="loginScreen">
     <h2>Tester Repair Record</h2>
-    <input type="password" id="passwordInput"
-           placeholder="Enter password">
+
+    <input
+      type="password"
+      id="passwordInput"
+      placeholder="Enter password"
+      autocomplete="current-password"
+    >
+
     <button id="loginButton">Login</button>
-    <p id="loginMessage"></p>
+
+    <p id="loginMessage" role="alert"></p>
 </div>
 
+
+<!-- MAIN DASHBOARD -->
+
 <div id="dashboard" style="display:none;">
+
 <header>
   <div>
     <h1>Tester Repair Record</h1>
     <div class="sub" id="count"></div>
   </div>
+
   <div class="actions">
     <button id="add">Add row</button>
     <button id="refresh">Refresh</button>
@@ -96,206 +216,760 @@
 <div id="status" role="status" aria-live="polite"></div>
 
 <div class="wrap">
+
   <table>
     <colgroup>
-      <col class="c-date"><col><col><col><col class="c-time"><col class="c-solver"><col><col class="c-del">
+      <col class="c-date">
+      <col>
+      <col>
+      <col>
+      <col class="c-time">
+      <col class="c-solver">
+      <col>
+      <col class="c-del">
     </colgroup>
+
     <thead>
       <tr>
-        <th>Date</th><th>Abnormal phenomenon</th><th>Cause analysis</th><th>Counter measures</th>
-        <th>Processing time</th><th>Solver</th><th>Remarks</th><th aria-label="Delete row"></th>
+        <th>Date</th>
+        <th>Abnormal phenomenon</th>
+        <th>Cause analysis</th>
+        <th>Counter measures</th>
+        <th>Processing time</th>
+        <th>Solver</th>
+        <th>Remarks</th>
+        <th aria-label="Delete row"></th>
       </tr>
     </thead>
+
     <tbody id="rows"></tbody>
   </table>
-  <div id="empty" class="empty" hidden>No records yet. Select “Add row” to start.</div>
+
+  <div id="empty" class="empty" hidden>
+    No records yet. Select "Add row" to start.
+  </div>
+
 </div>
 
-<footer>Rows marked with an orange edge are not saved yet. Saving only adds or updates your own changes; other people’s rows are kept.</footer>
+<footer>
+  Rows marked with an orange edge are not saved yet.
+  Saving only adds or updates your own changes; other people's rows are kept.
+</footer>
+
+</div>
+
 
 <script>
-  // ====== SETTINGS ======
-  // Paste your Google Apps Script Web App URL here.
-  const API_URL = "https://script.google.com/macros/s/AKfycbybK2uYQju6XGH_Ix03EBr3XfaGd8O0_60LUxWvISkr9V530w6YcQlQcgA99soqg7uy/exec";
-  // =======================
-  // ===== PASSWORD LOGIN =====
+
+// ==================================================
+// SETTINGS
+// ==================================================
+
+// Your public Google Apps Script Web App URL.
+// This URL is not a password or secret.
+
+const API_URL = "https://script.google.com/macros/s/AKfycbybK2uYQju6XGH_Ix03EBr3XfaGd8O0_60LUxWvISkr9V530w6YcQlQcgA99soqg7uy/exec";
+
+const FIELDS = [
+  "date",
+  "phenomenon",
+  "cause",
+  "countermeasure",
+  "time",
+  "solver",
+  "remarks"
+];
+
+const TEXT_FIELDS = FIELDS.slice(1);
+
+const STORE = "testerRepairTeam";
+
+const $ = (id) => document.getElementById(id);
+
+
+// ==================================================
+// AUTHENTICATION
+// ==================================================
+
+// Token exists only in JavaScript memory.
+// It is not stored in localStorage or GitHub.
+
+let authToken = null;
+
+
+// Send a request to Google Apps Script.
+
+async function apiRequest(payload) {
+
+  const response = await fetch(API_URL, {
+    method: "POST",
+
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+
+    body: JSON.stringify(payload)
+  });
+
+  const result = await response.json();
+
+  if (result.error === "AUTH_REQUIRED") {
+    authToken = null;
+
+    $("dashboard").style.display = "none";
+    $("loginScreen").style.display = "block";
+
+    $("passwordInput").value = "";
+    $("loginMessage").textContent =
+      "Your session has expired. Please log in again.";
+
+    throw new Error("AUTH_REQUIRED");
+  }
+
+  return result;
+}
+
+
+// Login.
 
 async function login() {
-    const password = $("passwordInput").value;
-    const message = $("loginMessage");
 
-    const formData = new URLSearchParams();
-    formData.append("password", password);
+  const password = $("passwordInput").value;
+  const message = $("loginMessage");
+  const button = $("loginButton");
 
-    try {
-        const response = await fetch(API_URL, {
-            method: "POST",
-            body: formData
-        });
+  if (!password) {
+    message.textContent = "Please enter your password.";
+    return;
+  }
 
-        const result = await response.json();
+  button.disabled = true;
+  message.textContent = "Checking password...";
 
-        if (result.success) {
-            $("loginScreen").style.display = "none";
-            $("dashboard").style.display = "block";
+  try {
 
-            restore();
-            render();
-            refresh(false);
-        } else {
-            message.textContent = "Incorrect password!";
-        }
-    } catch (error) {
-        message.textContent = "Login failed. Please try again.";
+    const result = await apiRequest({
+      action: "login",
+      password: password
+    });
+
+    if (!result.success || !result.token) {
+
+      message.textContent = "Incorrect password.";
+      return;
     }
+
+    // Keep authentication token in memory.
+
+    authToken = result.token;
+
+    // Clear password from input.
+
+    $("passwordInput").value = "";
+
+    // Show dashboard.
+
+    $("loginScreen").style.display = "none";
+    $("dashboard").style.display = "block";
+
+    restore();
+
+    render();
+
+    // Load records from Google Sheets.
+
+    await refresh(false);
+
+  } catch (error) {
+
+    if (error.message !== "AUTH_REQUIRED") {
+      message.textContent =
+        "Login failed. Please check your connection and try again.";
+    }
+
+  } finally {
+
+    button.disabled = false;
+
+  }
 }
+
+
 $("loginButton").addEventListener("click", login);
-// =========================
-  const FIELDS = ["date", "phenomenon", "cause", "countermeasure", "time", "solver", "remarks"];
-  const TEXT_FIELDS = FIELDS.slice(1);
-  const STORE = "testerRepairTeam";
-  const $ = (id) => document.getElementById(id);
 
-  let records = [];            // everything shown on the page
-  const dirty = new Set();     // ids added or edited here, not saved yet
-  const deleted = new Set();   // ids deleted here, not saved yet
 
-  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+// Allow Enter key to log in.
 
-  function persist() {
-    try { localStorage.setItem(STORE, JSON.stringify({ records, dirty: [...dirty], deleted: [...deleted] })); } catch (e) {}
+$("passwordInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    login();
   }
-  function restore() {
-    try {
-      const s = JSON.parse(localStorage.getItem(STORE)) || {};
-      records = s.records || [];
-      (s.dirty || []).forEach((i) => dirty.add(i));
-      (s.deleted || []).forEach((i) => deleted.add(i));
-    } catch (e) {}
+});
+
+
+// ==================================================
+// DATA STORAGE
+// ==================================================
+
+let records = [];
+
+const dirty = new Set();
+
+const deleted = new Set();
+
+
+// Generate unique row ID.
+
+const newId = () =>
+  Date.now().toString(36) +
+  Math.random().toString(36).slice(2, 10);
+
+
+// Save local backup.
+
+function persist() {
+
+  try {
+
+    localStorage.setItem(
+      STORE,
+      JSON.stringify({
+        records,
+        dirty: [...dirty],
+        deleted: [...deleted]
+      })
+    );
+
+  } catch (e) {}
+
+}
+
+
+// Restore local backup.
+
+function restore() {
+
+  try {
+
+    const s = JSON.parse(localStorage.getItem(STORE)) || {};
+
+    records = Array.isArray(s.records) ? s.records : [];
+
+    (s.dirty || []).forEach(i => dirty.add(i));
+
+    (s.deleted || []).forEach(i => deleted.add(i));
+
+  } catch (e) {
+
+    records = [];
+
   }
-  function status(msg, kind) { const s = $("status"); s.textContent = msg || ""; s.className = kind || ""; }
-  function grow(el) { el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; }
-  function blank() {
-    return { id: newId(), date: new Date().toISOString().slice(0, 10), phenomenon: "", cause: "", countermeasure: "", time: "", solver: "", remarks: "" };
+
+}
+
+
+// ==================================================
+// GENERAL FUNCTIONS
+// ==================================================
+
+function status(msg, kind) {
+
+  const s = $("status");
+
+  s.textContent = msg || "";
+  s.className = kind || "";
+
+}
+
+
+function grow(el) {
+
+  el.style.height = "auto";
+  el.style.height = el.scrollHeight + "px";
+
+}
+
+
+// Generate local date without UTC date shifting.
+
+function localDate() {
+
+  const now = new Date();
+
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+
+}
+
+
+// Create blank record.
+
+function blank() {
+
+  return {
+    id: newId(),
+    date: localDate(),
+    phenomenon: "",
+    cause: "",
+    countermeasure: "",
+    time: "",
+    solver: "",
+    remarks: ""
+  };
+
+}
+
+
+// Update record count.
+
+function updateCount() {
+
+  const n = records.length;
+  const u = dirty.size + deleted.size;
+
+  $("count").textContent =
+    n + (n === 1 ? " record" : " records") +
+    (u ? " · " + u + " unsaved" : "");
+
+}
+
+
+// Check API URL.
+
+function configured() {
+
+  if (!API_URL || API_URL.startsWith("PASTE_")) {
+
+    status(
+      "Set API_URL to your Apps Script Web App URL first.",
+      "err"
+    );
+
+    return false;
   }
-  function updateCount() {
-    const n = records.length, u = dirty.size + deleted.size;
-    $("count").textContent = n + (n === 1 ? " record" : " records") + (u ? " · " + u + " unsaved" : "");
-  }
-  function configured() {
-    if (!API_URL || API_URL.startsWith("PASTE_")) {
-      status("Set API_URL in index.html to your Apps Script Web App URL first.", "err");
-      return false;
+
+  return true;
+}
+
+
+// ==================================================
+// RENDER TABLE
+// ==================================================
+
+function render() {
+
+  const body = $("rows");
+
+  body.innerHTML = "";
+
+  records.forEach((rec, i) => {
+
+    const tr = document.createElement("tr");
+
+    if (dirty.has(rec.id)) {
+      tr.className = "unsaved";
     }
-    return true;
-  }
 
-  function render() {
-    const body = $("rows");
-    body.innerHTML = "";
-    records.forEach((rec, i) => {
-      const tr = document.createElement("tr");
-      if (dirty.has(rec.id)) tr.className = "unsaved";
-      FIELDS.forEach((f) => {
-        const td = document.createElement("td");
-        const el = document.createElement(f === "date" || f === "time" || f === "solver" ? "input" : "textarea");
-        if (f === "date") el.type = "date";
-        if (el.tagName === "TEXTAREA") el.rows = 1;
-        el.value = rec[f] || "";
-        el.setAttribute("aria-label", f + " row " + (i + 1));
-        el.addEventListener("input", () => {
-          rec[f] = el.value; dirty.add(rec.id); tr.classList.add("unsaved");
-          persist(); updateCount();
-          if (el.tagName === "TEXTAREA") grow(el);
-        });
-        td.appendChild(el); tr.appendChild(td);
-      });
-      const td = document.createElement("td"); td.className = "del";
-      const b = document.createElement("button");
-      b.textContent = "×"; b.title = "Delete row"; b.setAttribute("aria-label", "Delete row " + (i + 1));
-      b.addEventListener("click", () => {
-        if (!confirm("Delete row " + (i + 1) + "? This also removes it from the sheet when you save.")) return;
-        records.splice(i, 1); dirty.delete(rec.id); deleted.add(rec.id);
-        persist(); render();
-      });
-      td.appendChild(b); tr.appendChild(td);
-      body.appendChild(tr);
+    FIELDS.forEach(f => {
+
+      const td = document.createElement("td");
+
+      const el = document.createElement(
+        f === "date" || f === "time" || f === "solver"
+          ? "input"
+          : "textarea"
+      );
+
+      if (f === "date") {
+        el.type = "date";
+      }
+
+      if (f === "time") {
+  const td = document.createElement("td");
+
+  const wrapper = document.createElement("div");
+  wrapper.style.display = "flex";
+  wrapper.style.alignItems = "center";
+  wrapper.style.gap = "4px";
+  wrapper.style.padding = "4px";
+
+  const parts = (rec.time || "").split(" - ");
+
+  ["start", "end"].forEach((part, index) => {
+    const input = document.createElement("input");
+    input.type = "time";
+    input.value = parts[index] || "";
+    input.style.minWidth = "0";
+    input.style.padding = "6px 2px";
+
+    input.addEventListener("input", () => {
+      const values = [
+        wrapper.querySelectorAll("input")[0].value,
+        wrapper.querySelectorAll("input")[1].value
+      ];
+
+      rec.time = values[0] + " - " + values[1];
+
+      dirty.add(rec.id);
+      tr.classList.add("unsaved");
+      persist();
+      updateCount();
     });
-    body.querySelectorAll("textarea").forEach(grow);
-    $("empty").hidden = records.length > 0;
-    updateCount();
-  }
 
-  // Combine the sheet's rows with this person's unsaved changes.
-  function merge(serverRecords) {
-    const map = new Map(serverRecords.map((r) => [r.id, r]));
-    deleted.forEach((id) => map.delete(id));
-    records.forEach((r) => { if (dirty.has(r.id)) map.set(r.id, r); });
-    records = [...map.values()];
-    persist(); render();
-  }
+    wrapper.appendChild(input);
 
-  async function refresh(quiet) {
-    if (!configured()) return false;
-    if (!quiet) status("Loading…");
-    try {
-      const res = await fetch(API_URL);
-      const data = await res.json();
-      if (!data.ok) throw new Error(data.error || "Load failed");
-      merge(data.records);
-      if (!quiet) status("Up to date. " + records.length + " records.", "ok");
-      return true;
-    } catch (e) {
-      status("Could not load the sheet: " + e.message, "err");
-      return false;
+    if (index === 0) {
+      const separator = document.createElement("span");
+      separator.textContent = "-";
+      wrapper.appendChild(separator);
     }
-  }
-
-  async function save() {
-    if (!configured()) return;
-    // Drop rows that were added but left empty.
-    records = records.filter((r) => {
-      const empty = !TEXT_FIELDS.some((f) => (r[f] || "").trim());
-      if (empty) dirty.delete(r.id);
-      return !empty;
-    });
-    const upserts = records.filter((r) => dirty.has(r.id));
-    const deletes = [...deleted];
-    if (!upserts.length && !deletes.length) { render(); status("Nothing new to save."); return; }
-
-    const btn = $("save"); btn.disabled = true; status("Saving…");
-    try {
-      // text/plain avoids a CORS preflight; Apps Script reads the body as text.
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ upserts, deletes })
-      });
-      const data = await res.json();
-      if (!data.ok) throw new Error(data.error || "Save failed");
-      dirty.clear(); deleted.clear(); persist();
-      await refresh(true);
-      status("Saved. " + records.length + " records in the sheet.", "ok");
-    } catch (e) {
-      status("Save failed: " + e.message + ". Your changes are kept here; try again.", "err");
-    }
-    btn.disabled = false;
-  }
-
-  $("add").addEventListener("click", () => {
-    const r = blank(); records.push(r); dirty.add(r.id); persist(); render();
-    const rows = $("rows").querySelectorAll("tr");
-    rows[rows.length - 1].querySelector("textarea").focus();
   });
-  $("refresh").addEventListener("click", () => refresh(false));
-  $("save").addEventListener("click", save);
 
-  // Pick up other people's rows when returning to this tab.
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(true); });
+  td.appendChild(wrapper);
+  tr.appendChild(td);
+
+  return;
+}
+
+      if (el.tagName === "TEXTAREA") {
+        el.rows = 1;
+      }
+
+      el.value = rec[f] || "";
+
+      el.setAttribute(
+        "aria-label",
+        f + " row " + (i + 1)
+      );
+
+      el.addEventListener("input", () => {
+
+        rec[f] = el.value;
+
+        dirty.add(rec.id);
+
+        tr.classList.add("unsaved");
+
+        persist();
+
+        updateCount();
+
+        if (el.tagName === "TEXTAREA") {
+          grow(el);
+        }
+
+      });
+
+      td.appendChild(el);
+
+      tr.appendChild(td);
+
+    });
+
+
+    // Delete button.
+
+    const td = document.createElement("td");
+
+    td.className = "del";
+
+    const b = document.createElement("button");
+
+    b.textContent = "×";
+
+    b.title = "Delete row";
+
+    b.setAttribute(
+      "aria-label",
+      "Delete row " + (i + 1)
+    );
+
+    b.addEventListener("click", () => {
+
+      if (!confirm(
+        "Delete row " + (i + 1) +
+        "? This also removes it from the sheet when you save."
+      )) {
+        return;
+      }
+
+      records.splice(i, 1);
+
+      dirty.delete(rec.id);
+
+      deleted.add(rec.id);
+
+      persist();
+
+      render();
+
+    });
+
+    td.appendChild(b);
+
+    tr.appendChild(td);
+
+    body.appendChild(tr);
+
+  });
+
+
+  body.querySelectorAll("textarea").forEach(grow);
+
+  $("empty").hidden = records.length > 0;
+
+  updateCount();
+
+}
+
+
+// ==================================================
+// MULTI-USER MERGE
+// ==================================================
+
+function merge(serverRecords) {
+
+  const map = new Map(
+    serverRecords.map(r => [r.id, r])
+  );
+
+  // Keep locally deleted rows deleted.
+
+  deleted.forEach(id => {
+    map.delete(id);
+  });
+
+  // Preserve this user's unsaved changes.
+
+  records.forEach(r => {
+
+    if (dirty.has(r.id)) {
+      map.set(r.id, r);
+    }
+
+  });
+
+  records = [...map.values()];
+
+  persist();
+
+  render();
+
+}
+
+
+// ==================================================
+// REFRESH FROM GOOGLE SHEETS
+// ==================================================
+
+async function refresh(quiet) {
+
+  if (!configured()) {
+    return false;
+  }
+
+  if (!authToken) {
+    return false;
+  }
+
+  if (!quiet) {
+    status("Loading...");
+  }
+
+  try {
+
+    const data = await apiRequest({
+      action: "get",
+      token: authToken
+    });
+
+    if (!data.ok) {
+      throw new Error(data.error || "Load failed");
+    }
+
+    merge(data.records || []);
+
+    if (!quiet) {
+
+      status(
+        "Up to date. " + records.length + " records.",
+        "ok"
+      );
+
+    }
+
+    return true;
+
+  } catch (e) {
+
+    if (e.message !== "AUTH_REQUIRED") {
+
+      status(
+        "Could not load the sheet: " + e.message,
+        "err"
+      );
+
+    }
+
+    return false;
+
+  }
+
+}
+
+
+// ==================================================
+// SAVE TO GOOGLE SHEETS
+// ==================================================
+
+async function save() {
+
+  if (!configured()) {
+    return;
+  }
+
+  if (!authToken) {
+    status("Please log in first.", "err");
+    return;
+  }
+
+  // Send only records changed by this user.
+
+  const upserts = records.filter(r =>
+    dirty.has(r.id)
+  );
+
+  const deletes = [...deleted];
+
+  if (!upserts.length && !deletes.length) {
+
+    status("Nothing new to save.");
+
+    return;
+  }
+
+  const btn = $("save");
+
+  btn.disabled = true;
+
+  status("Saving...");
+
+  try {
+
+    const data = await apiRequest({
+
+      action: "save",
+
+      token: authToken,
+
+      upserts: upserts,
+
+      deletes: deletes
+
+    });
+
+    if (!data.ok) {
+      throw new Error(data.error || "Save failed");
+    }
+
+    // Clear pending changes only after successful save.
+
+    dirty.clear();
+
+    deleted.clear();
+
+    persist();
+
+    // Get latest records from server.
+
+    await refresh(true);
+
+    status(
+      "Saved. " + records.length +
+      " records in the sheet.",
+      "ok"
+    );
+
+  } catch (e) {
+
+    if (e.message !== "AUTH_REQUIRED") {
+
+      status(
+        "Save failed: " + e.message +
+        ". Your changes are kept here; try again.",
+        "err"
+      );
+
+    }
+
+  } finally {
+
+    btn.disabled = false;
+
+  }
+
+}
+
+
+// ==================================================
+// BUTTON EVENTS
+// ==================================================
+
+
+// Add new row.
+
+$("add").addEventListener("click", () => {
+
+  const r = blank();
+
+  records.push(r);
+
+  dirty.add(r.id);
+
+  persist();
+
+  render();
+
+  const rows = $("rows").querySelectorAll("tr");
+
+  rows[rows.length - 1]
+    .querySelector("textarea")
+    .focus();
+
+});
+
+
+// Refresh.
+
+$("refresh").addEventListener("click", () => {
+  refresh(false);
+});
+
+
+// Save.
+
+$("save").addEventListener("click", save);
+
+
+// Automatically refresh when returning to the tab.
+
+document.addEventListener("visibilitychange", () => {
+
+  if (!document.hidden && authToken) {
+    refresh(true);
+  }
+
+});
+
+
+// ==================================================
+// END
+// ==================================================
 
 </script>
-
-</div> <!-- End dashboard -->
 
 </body>
 </html>
