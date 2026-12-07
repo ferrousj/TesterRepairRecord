@@ -10,170 +10,226 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
+:root {
+  --bg: #e9ecee; --panel: #ffffff; --ink: #1d2730; --muted: #5d6b76; --line: #c9d1d7;
+  --head: #24323d; --head-ink: #f2f5f7; --accent: #0f6b78; --accent-ink: #ffffff;
+  --warn: #b4531a; --ok: #2f7d4f; --focus: #e0a100;
+}
+
+@media (prefers-color-scheme: dark) {
   :root {
-    --bg: #e9ecee; --panel: #ffffff; --ink: #1d2730; --muted: #5d6b76; --line: #c9d1d7;
-    --head: #24323d; --head-ink: #f2f5f7; --accent: #0f6b78; --accent-ink: #ffffff;
-    --warn: #b4531a; --ok: #2f7d4f; --focus: #e0a100;
+    --bg: #151b20; --panel: #1e272e; --ink: #e6ebef; --muted: #98a6b1; --line: #36434d;
+    --head: #0f1519; --accent: #3fb0c0; --accent-ink: #0b1418; --warn: #e58a4f; --ok: #5dc185;
   }
+}
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #151b20; --panel: #1e272e; --ink: #e6ebef; --muted: #98a6b1; --line: #36434d;
-      --head: #0f1519; --accent: #3fb0c0; --accent-ink: #0b1418; --warn: #e58a4f; --ok: #5dc185;
-    }
-  }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
 
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.45 "IBM Plex Sans", system-ui, sans-serif;
+  padding: 20px;
+}
 
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font: 14px/1.45 "IBM Plex Sans", system-ui, sans-serif;
-    padding: 20px;
-  }
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
 
-  header {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 24px;
-    align-items: end;
-    justify-content: space-between;
-    margin-bottom: 16px;
-  }
+h1 { margin: 0; font-size: 22px; font-weight: 600; }
+.sub { color: var(--muted); margin-top: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-  h1 { margin: 0; font-size: 22px; font-weight: 600; }
-  .sub { color: var(--muted); margin-top: 2px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button {
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+}
 
-  button {
-    font: inherit;
-    font-weight: 500;
-    cursor: pointer;
-    padding: 8px 14px;
-    border-radius: 4px;
-    border: 1px solid var(--line);
-    background: var(--panel);
-    color: var(--ink);
-  }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button:disabled { opacity: .55; cursor: wait; }
 
-  button:hover { border-color: var(--accent); }
-  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-  button:disabled { opacity: .55; cursor: wait; }
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
 
-  button:focus-visible, input:focus-visible, textarea:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 1px;
-  }
+#status { min-height: 20px; margin-bottom: 8px; font-weight: 500; }
+#status.ok { color: var(--ok); }
+#status.err { color: var(--warn); }
 
-  #status { min-height: 20px; margin-bottom: 8px; font-weight: 500; }
-  #status.ok { color: var(--ok); }
-  #status.err { color: var(--warn); }
+.wrap {
+  overflow-x: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
 
-  .wrap {
-    overflow-x: auto;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-  }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 1270px;
+  table-layout: fixed;
+}
 
-  table {
-    border-collapse: collapse;
-    width: 100%;
-    min-width: 1100px;
-    table-layout: fixed;
-  }
+th {
+  background: var(--head);
+  color: var(--head-ink);
+  text-align: left;
+  font-weight: 500;
+  padding: 10px 8px;
+  border-right: 1px solid rgba(255,255,255,.12);
+}
 
-  th {
-    background: var(--head);
-    color: var(--head-ink);
-    text-align: left;
-    font-weight: 500;
-    padding: 10px 8px;
-    border-right: 1px solid rgba(255,255,255,.12);
-  }
+td {
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  vertical-align: top;
+}
 
-  td {
-    padding: 0;
-    border-bottom: 1px solid var(--line);
-    border-right: 1px solid var(--line);
-    vertical-align: top;
-  }
+td:last-child, th:last-child { border-right: 0; }
+tr.unsaved td:first-child { box-shadow: inset 4px 0 0 var(--warn); }
 
-  td:last-child, th:last-child { border-right: 0; }
-  tr.unsaved td:first-child { box-shadow: inset 4px 0 0 var(--warn); }
+td input, td textarea {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 8px;
+  resize: none;
+  display: block;
+  min-height: 38px;
+}
 
-  td input, td textarea {
-    width: 100%;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    padding: 8px;
-    resize: none;
-    display: block;
-    min-height: 38px;
-  }
+td input:focus, td textarea:focus {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
 
-  td input:focus, td textarea:focus {
-    background: color-mix(in srgb, var(--accent) 9%, transparent);
-  }
+col.c-date { width: 140px; }
+col.c-solver { width: 120px; }
+col.c-del { width: 44px; }
+col.c-photo { width: 170px; }
+col.c-save { width: 85px; }
 
-  col.c-date { width: 140px; }
+td.photo-cell {
+  padding: 8px;
+  vertical-align: middle;
+  text-align: center;
+}
 
-  col.c-solver { width: 120px; }
-  col.c-del { width: 44px; }
+.photo-cell img {
+  display: block;
+  width: 100%;
+  max-width: 120px;
+  max-height: 90px;
+  object-fit: contain;
+  margin: 0 auto 6px;
+  border-radius: 4px;
+}
 
-  td.del { text-align: center; vertical-align: middle; }
+.photo-cell input[type="file"] { display: none; }
 
-  td.del button {
-    border: 0;
-    background: none;
-    color: var(--muted);
-    padding: 6px 10px;
-    font-size: 18px;
-    line-height: 1;
-  }
+.photo-cell button {
+  padding: 5px 8px;
+  font-size: 12px;
+  margin: 2px;
+}
 
-  td.del button:hover { color: var(--warn); }
+.photo-preview-link {
+  display: block;
+  color: var(--accent);
+  font-size: 12px;
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
 
-  .empty { padding: 28px; text-align: center; color: var(--muted); }
+td.save-cell {
+  text-align: center;
+  vertical-align: middle;
+  padding: 4px;
+}
 
-  footer { margin-top: 10px; color: var(--muted); }
+td.save-cell button {
+  padding: 6px 10px;
+  font-size: 12px;
+  width: 100%;
+}
 
-  #loginScreen {
-    max-width: 350px;
-    margin: 100px auto;
-    padding: 30px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    text-align: center;
-  }
+td.save-cell button.saved {
+  color: var(--ok);
+  border-color: var(--line);
+  background: transparent;
+}
 
-  #loginScreen input {
-    width: 100%;
-    padding: 10px;
-    margin: 15px 0;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    background: var(--bg);
-    color: var(--ink);
-    font: inherit;
-  }
+td.save-cell button.unsaved-save {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
 
-  #loginScreen button {
-    width: 100%;
-    background: var(--accent);
-    color: white;
-  }
+td.del { text-align: center; vertical-align: middle; }
 
-  #loginMessage {
-    color: var(--warn);
-    min-height: 20px;
-  }
+td.del button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  padding: 6px 10px;
+  font-size: 18px;
+  line-height: 1;
+}
 
-  .date-search {
+td.del button:hover { color: var(--warn); }
+
+.empty { padding: 28px; text-align: center; color: var(--muted); }
+footer { margin-top: 10px; color: var(--muted); }
+
+#loginScreen {
+  max-width: 350px;
+  margin: 100px auto;
+  padding: 30px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-align: center;
+}
+
+#loginScreen input {
+  width: 100%;
+  padding: 10px;
+  margin: 15px 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+#loginScreen button {
+  width: 100%;
+  background: var(--accent);
+  color: white;
+}
+
+#loginMessage {
+  color: var(--warn);
+  min-height: 20px;
+}
+
+.date-search {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -194,32 +250,25 @@
   border-radius: 6px;
   cursor: pointer;
 }
-
 </style>
 </head>
 
 <body>
 
 <!-- LOGIN SCREEN -->
-
 <div id="loginScreen">
-    <h2>Tester Repair Record</h2>
-
-    <input
-      type="password"
-      id="passwordInput"
-      placeholder="Enter password"
-      autocomplete="current-password"
-    >
-
-    <button id="loginButton">Login</button>
-
-    <p id="loginMessage" role="alert"></p>
+  <h2>Tester Repair Record</h2>
+  <input
+    type="password"
+    id="passwordInput"
+    placeholder="Enter password"
+    autocomplete="current-password"
+  >
+  <button id="loginButton">Login</button>
+  <p id="loginMessage" role="alert"></p>
 </div>
 
-
 <!-- MAIN DASHBOARD -->
-
 <div id="dashboard" style="display:none;">
 
 <header>
@@ -228,23 +277,21 @@
     <div class="sub" id="count"></div>
   </div>
 
-<div class="date-search">
-  <label for="dateSearch">Search by date:</label>
-  <input type="date" id="dateSearch" onchange="filterByDate()">
-  <button type="button" onclick="clearDateSearch()">Clear</button>
-</div>
+  <div class="date-search">
+    <label for="dateSearch">Search by date:</label>
+    <input type="date" id="dateSearch" onchange="filterByDate()">
+    <button type="button" onclick="clearDateSearch()">Clear</button>
+  </div>
 
   <div class="actions">
-    <button id="add">Add row</button>
+    <button id="add">Add</button>
     <button id="refresh">Refresh</button>
-    <button id="save" class="primary">Save</button>
   </div>
 </header>
 
 <div id="status" role="status" aria-live="polite"></div>
 
 <div class="wrap">
-
   <table>
     <colgroup>
       <col class="c-date">
@@ -254,6 +301,8 @@
       <col class="c-time">
       <col class="c-solver">
       <col>
+      <col class="c-photo">
+      <col class="c-save">
       <col class="c-del">
     </colgroup>
 
@@ -262,10 +311,12 @@
         <th>Date</th>
         <th>Abnormal phenomenon</th>
         <th>Cause analysis</th>
-        <th>Counter measures</th>
+        <th>Countermeasures</th>
         <th>Processing time</th>
         <th>Solver</th>
         <th>Remarks</th>
+        <th>Photo</th>
+        <th>Save</th>
         <th aria-label="Delete row"></th>
       </tr>
     </thead>
@@ -274,27 +325,23 @@
   </table>
 
   <div id="empty" class="empty" hidden>
-    No records yet. Select "Add row" to start.
+    No records yet. Select "Add" to start.
   </div>
-
 </div>
 
 <footer>
-  Rows marked with an orange edge are not saved yet.
-  Saving only adds or updates your own changes; other people's rows are kept.
+  Rows marked with an orange edge have unsaved changes.
+  Click Save on each individual row to update Google Sheets.
+  Deleting a row updates Google Sheets immediately after confirmation.
 </footer>
 
 </div>
-
 
 <script>
 
 // ==================================================
 // SETTINGS
 // ==================================================
-
-// Your public Google Apps Script Web App URL.
-// This URL is not a password or secret.
 
 const API_URL = "https://script.google.com/macros/s/AKfycbybK2uYQju6XGH_Ix03EBr3XfaGd8O0_60LUxWvISkr9V530w6YcQlQcgA99soqg7uy/exec";
 
@@ -309,33 +356,21 @@ const FIELDS = [
 ];
 
 const TEXT_FIELDS = FIELDS.slice(1);
-
 const STORE = "testerRepairTeam";
-
 const $ = (id) => document.getElementById(id);
-
 
 // ==================================================
 // AUTHENTICATION
 // ==================================================
 
-// Token exists only in JavaScript memory.
-// It is not stored in localStorage or GitHub.
-
 let authToken = null;
 
-
-// Send a request to Google Apps Script.
-
 async function apiRequest(payload) {
-
   const response = await fetch(API_URL, {
     method: "POST",
-
     headers: {
       "Content-Type": "text/plain;charset=utf-8"
     },
-
     body: JSON.stringify(payload)
   });
 
@@ -357,11 +392,7 @@ async function apiRequest(payload) {
   return result;
 }
 
-
-// Login.
-
 async function login() {
-
   const password = $("passwordInput").value;
   const message = $("loginMessage");
   const button = $("loginButton");
@@ -375,65 +406,43 @@ async function login() {
   message.textContent = "Checking password...";
 
   try {
-
     const result = await apiRequest({
       action: "login",
       password: password
     });
 
     if (!result.success || !result.token) {
-
       message.textContent = "Incorrect password.";
       return;
     }
 
-    // Keep authentication token in memory.
-
     authToken = result.token;
-
-    // Clear password from input.
-
     $("passwordInput").value = "";
-
-    // Show dashboard.
 
     $("loginScreen").style.display = "none";
     $("dashboard").style.display = "block";
 
     restore();
-
     render();
     filterByDate();
-    // Load records from Google Sheets.
 
     await refresh(false);
 
   } catch (error) {
-
     if (error.message !== "AUTH_REQUIRED") {
       message.textContent =
         "Login failed. Please check your connection and try again.";
     }
-
   } finally {
-
     button.disabled = false;
-
   }
 }
 
-
 $("loginButton").addEventListener("click", login);
 
-
-// Allow Enter key to log in.
-
 $("passwordInput").addEventListener("keydown", (e) => {
-  if (e.key === "Enter") {
-    login();
-  }
+  if (e.key === "Enter") login();
 });
-
 
 // ==================================================
 // DATA STORAGE
@@ -442,23 +451,78 @@ $("passwordInput").addEventListener("keydown", (e) => {
 let records = [];
 
 const dirty = new Set();
-
 const deleted = new Set();
+const pendingPhotos = new Map();
 
+// ==================================================
+// PHOTO COMPRESSION
+// ==================================================
 
-// Generate unique row ID.
+async function compressPhoto(file) {
+  if (!file || !file.type.startsWith("image/")) {
+    throw new Error("Please select an image.");
+  }
+
+  if (file.size > 12 * 1024 * 1024) {
+    throw new Error("Original image must be smaller than 12 MB.");
+  }
+
+  const imageUrl = URL.createObjectURL(file);
+
+  try {
+    const img = new Image();
+
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = () => reject(new Error("Could not read this image."));
+      img.src = imageUrl;
+    });
+
+    const maxDimension = 1280;
+    const scale = Math.min(
+      1,
+      maxDimension / Math.max(img.width, img.height)
+    );
+
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(img.width * scale));
+    canvas.height = Math.max(1, Math.round(img.height * scale));
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+    let quality = 0.75;
+    let dataUrl = canvas.toDataURL("image/jpeg", quality);
+
+    while (dataUrl.length > 900000 && quality > 0.4) {
+      quality -= 0.1;
+      dataUrl = canvas.toDataURL("image/jpeg", quality);
+    }
+
+    if (dataUrl.length > 1200000) {
+      throw new Error("Compressed photo is still too large.");
+    }
+
+    return dataUrl;
+
+  } finally {
+    URL.revokeObjectURL(imageUrl);
+  }
+}
+
+// ==================================================
+// LOCAL STORAGE
+// ==================================================
 
 const newId = () =>
   Date.now().toString(36) +
   Math.random().toString(36).slice(2, 10);
 
-
-// Save local backup.
-
 function persist() {
-
   try {
-
     localStorage.setItem(
       STORE,
       JSON.stringify({
@@ -467,60 +531,39 @@ function persist() {
         deleted: [...deleted]
       })
     );
-
   } catch (e) {}
-
 }
 
-
-// Restore local backup.
-
 function restore() {
-
   try {
-
     const s = JSON.parse(localStorage.getItem(STORE)) || {};
 
     records = Array.isArray(s.records) ? s.records : [];
 
     (s.dirty || []).forEach(i => dirty.add(i));
-
     (s.deleted || []).forEach(i => deleted.add(i));
 
   } catch (e) {
-
     records = [];
-
   }
-
 }
-
 
 // ==================================================
 // GENERAL FUNCTIONS
 // ==================================================
 
 function status(msg, kind) {
-
   const s = $("status");
-
   s.textContent = msg || "";
   s.className = kind || "";
-
 }
-
 
 function grow(el) {
-
   el.style.height = "auto";
   el.style.height = el.scrollHeight + "px";
-
 }
 
-// Generate local date without UTC date shifting.
-
 function localDate() {
-
   const now = new Date();
 
   const year = now.getFullYear();
@@ -528,13 +571,9 @@ function localDate() {
   const day = String(now.getDate()).padStart(2, "0");
 
   return `${year}-${month}-${day}`;
-
 }
 
-// Create blank record.
-
 function blank() {
-
   return {
     id: newId(),
     date: localDate(),
@@ -545,54 +584,35 @@ function blank() {
     solver: "",
     remarks: ""
   };
-
 }
 
-
-// Update record count.
-
 function updateCount() {
-
   const n = records.length;
   const u = dirty.size + deleted.size;
 
   $("count").textContent =
     n + (n === 1 ? " record" : " records") +
     (u ? " · " + u + " unsaved" : "");
-
 }
 
-
-// Check API URL.
-
 function configured() {
-
   if (!API_URL || API_URL.startsWith("PASTE_")) {
-
-    status(
-      "Set API_URL to your Apps Script Web App URL first.",
-      "err"
-    );
-
+    status("Set API_URL to your Apps Script Web App URL first.", "err");
     return false;
   }
 
   return true;
 }
 
-
 // ==================================================
 // RENDER TABLE
 // ==================================================
 
 function render() {
-
   const body = $("rows");
-
   body.innerHTML = "";
 
   records.forEach((rec, i) => {
-
     const tr = document.createElement("tr");
 
     if (dirty.has(rec.id)) {
@@ -601,64 +621,65 @@ function render() {
 
     FIELDS.forEach(f => {
 
+      // PROCESSING TIME
+      if (f === "time") {
+        const td = document.createElement("td");
+
+        const wrapper = document.createElement("div");
+        wrapper.style.display = "flex";
+        wrapper.style.alignItems = "center";
+        wrapper.style.gap = "4px";
+        wrapper.style.padding = "4px";
+
+        const parts = (rec.time || "").split(" - ");
+
+        ["start", "end"].forEach((part, index) => {
+          const input = document.createElement("input");
+          input.type = "time";
+          input.value = parts[index] || "";
+          input.style.minWidth = "0";
+          input.style.padding = "6px 2px";
+
+          input.addEventListener("input", () => {
+            const inputs = wrapper.querySelectorAll("input");
+
+            const values = [
+              inputs[0].value,
+              inputs[1].value
+            ];
+
+            rec.time = values[0] + " - " + values[1];
+
+            dirty.add(rec.id);
+            tr.classList.add("unsaved");
+
+            persist();
+            updateCount();
+          });
+
+          wrapper.appendChild(input);
+
+          if (index === 0) {
+            const separator = document.createElement("span");
+            separator.textContent = "-";
+            wrapper.appendChild(separator);
+          }
+        });
+
+        td.appendChild(wrapper);
+        tr.appendChild(td);
+        return;
+      }
+
       const td = document.createElement("td");
 
       const el = document.createElement(
-        f === "date" || f === "time" || f === "solver"
-          ? "input"
-          : "textarea"
+        f === "date" || f === "solver" ? "input" : "textarea"
       );
 
       if (f === "date") {
         el.type = "date";
       }
-
-      if (f === "time") {
-  const td = document.createElement("td");
-
-  const wrapper = document.createElement("div");
-  wrapper.style.display = "flex";
-  wrapper.style.alignItems = "center";
-  wrapper.style.gap = "4px";
-  wrapper.style.padding = "4px";
-
-  const parts = (rec.time || "").split(" - ");
-
-  ["start", "end"].forEach((part, index) => {
-    const input = document.createElement("input");
-    input.type = "time";
-    input.value = parts[index] || "";
-    input.style.minWidth = "0";
-    input.style.padding = "6px 2px";
-
-    input.addEventListener("input", () => {
-      const values = [
-        wrapper.querySelectorAll("input")[0].value,
-        wrapper.querySelectorAll("input")[1].value
-      ];
-
-      rec.time = values[0] + " - " + values[1];
-
-      dirty.add(rec.id);
-      tr.classList.add("unsaved");
-      persist();
-      updateCount();
-    });
-
-    wrapper.appendChild(input);
-
-    if (index === 0) {
-      const separator = document.createElement("span");
-      separator.textContent = "-";
-      wrapper.appendChild(separator);
-    }
-  });
-
-  td.appendChild(wrapper);
-  tr.appendChild(td);
-
-  return;
-}
 
       if (el.tagName === "TEXTAREA") {
         el.rows = 1;
@@ -672,40 +693,154 @@ function render() {
       );
 
       el.addEventListener("input", () => {
-
         rec[f] = el.value;
 
         dirty.add(rec.id);
-
         tr.classList.add("unsaved");
 
         persist();
-
         updateCount();
 
         if (el.tagName === "TEXTAREA") {
           grow(el);
         }
-
       });
 
       td.appendChild(el);
-
       tr.appendChild(td);
-
     });
 
+    // =====================================
+    // PHOTO CELL
+    // =====================================
 
-    // Delete button.
+    const photoTd = document.createElement("td");
+    photoTd.className = "photo-cell";
+
+    const photoInput = document.createElement("input");
+    photoInput.type = "file";
+    photoInput.accept = "image/*";
+    photoInput.setAttribute("capture", "environment");
+    photoInput.setAttribute("aria-label", "Take or choose a photo");
+
+    const photoButton = document.createElement("button");
+    photoButton.type = "button";
+    photoButton.textContent = "Take / Choose";
+
+    photoButton.addEventListener("click", () => {
+      photoInput.click();
+    });
+
+    photoInput.addEventListener("change", async () => {
+      const file = photoInput.files && photoInput.files[0];
+      if (!file) return;
+
+      photoButton.disabled = true;
+      photoButton.textContent = "Compressing...";
+
+      try {
+        const compressed = await compressPhoto(file);
+
+        pendingPhotos.set(rec.id, compressed);
+
+        dirty.add(rec.id);
+        tr.classList.add("unsaved");
+
+        persist();
+        updateCount();
+
+        render();
+        filterByDate();
+
+        status("Photo ready. Click Save on this row to upload it.", "ok");
+
+      } catch (error) {
+        status("Photo error: " + error.message, "err");
+        photoButton.disabled = false;
+        photoButton.textContent = "Take / Choose";
+      }
+    });
+
+    photoTd.appendChild(photoInput);
+
+    const pendingPhoto = pendingPhotos.get(rec.id);
+
+    if (pendingPhoto) {
+      const preview = document.createElement("img");
+      preview.src = pendingPhoto;
+      preview.alt = "Selected photo preview";
+      photoTd.appendChild(preview);
+
+      const note = document.createElement("div");
+      note.textContent = "Not saved yet";
+      note.style.fontSize = "11px";
+      note.style.color = "var(--warn)";
+      photoTd.appendChild(note);
+
+    } else if (rec.photoFileId) {
+      const preview = document.createElement("img");
+
+      preview.src =
+        "https://drive.google.com/thumbnail?id=" +
+        encodeURIComponent(rec.photoFileId) +
+        "&sz=w300";
+
+      preview.alt = "Saved repair photo";
+
+      preview.onerror = () => {
+        preview.style.display = "none";
+      };
+
+      photoTd.appendChild(preview);
+
+      const link = document.createElement("a");
+      link.href = rec.photoUrl || (
+        "https://drive.google.com/file/d/" +
+        encodeURIComponent(rec.photoFileId) +
+        "/view"
+      );
+
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.className = "photo-preview-link";
+      link.textContent = "View photo";
+
+      photoTd.appendChild(link);
+    }
+
+    photoTd.appendChild(photoButton);
+    tr.appendChild(photoTd);
+
+    // =====================================
+    // INDIVIDUAL SAVE BUTTON
+    // =====================================
+
+    const saveTd = document.createElement("td");
+    saveTd.className = "save-cell";
+
+    const saveBtn = document.createElement("button");
+    const isDirty = dirty.has(rec.id);
+
+    saveBtn.textContent = isDirty ? "Save" : "Saved";
+    saveBtn.className = isDirty ? "unsaved-save" : "saved";
+    saveBtn.disabled = !isDirty;
+
+    saveBtn.addEventListener("click", () => {
+      saveRecord(rec.id, saveBtn);
+    });
+
+    saveTd.appendChild(saveBtn);
+    tr.appendChild(saveTd);
+
+    // =====================================
+    // DELETE BUTTON
+    // =====================================
 
     const td = document.createElement("td");
-
     td.className = "del";
 
     const b = document.createElement("button");
-
     b.textContent = "×";
-
     b.title = "Delete row";
 
     b.setAttribute(
@@ -713,100 +848,106 @@ function render() {
       "Delete row " + (i + 1)
     );
 
-    b.addEventListener("click", () => {
+    b.addEventListener("click", async () => {
 
       if (!confirm(
-        "Delete row " + (i + 1) +
-        "? This also removes it from the sheet when you save."
+        "Delete this record? This will also remove it from Google Sheets."
       )) {
         return;
       }
 
-      records.splice(i, 1);
+      if (!authToken) {
+        status("Please log in first.", "err");
+        return;
+      }
 
-      dirty.delete(rec.id);
+      b.disabled = true;
+      status("Deleting record...");
 
-      deleted.add(rec.id);
+      try {
+        const data = await apiRequest({
+          action: "save",
+          token: authToken,
+          upserts: [],
+          deletes: [rec.id]
+        });
 
-      persist();
+        if (!data.ok) {
+          throw new Error(data.error || "Delete failed");
+        }
 
-      render();
+        records = records.filter(r => r.id !== rec.id);
 
+        dirty.delete(rec.id);
+        deleted.delete(rec.id);
+        pendingPhotos.delete(rec.id);
+
+        persist();
+        render();
+        filterByDate();
+
+        status("Record deleted successfully.", "ok");
+
+      } catch (e) {
+        if (e.message !== "AUTH_REQUIRED") {
+          status("Delete failed: " + e.message, "err");
+          b.disabled = false;
+        }
+      }
     });
 
     td.appendChild(b);
-
     tr.appendChild(td);
 
     body.appendChild(tr);
-
   });
-
 
   body.querySelectorAll("textarea").forEach(grow);
 
   $("empty").hidden = records.length > 0;
 
   updateCount();
-
 }
-
 
 // ==================================================
 // MULTI-USER MERGE
 // ==================================================
 
 function merge(serverRecords) {
-
   const map = new Map(
     serverRecords.map(r => [r.id, r])
   );
-
-  // Keep locally deleted rows deleted.
 
   deleted.forEach(id => {
     map.delete(id);
   });
 
-  // Preserve this user's unsaved changes.
-
   records.forEach(r => {
-
     if (dirty.has(r.id)) {
       map.set(r.id, r);
     }
-
   });
 
   records = [...map.values()];
 
   persist();
-
   render();
-
+  filterByDate();
 }
-
 
 // ==================================================
 // REFRESH FROM GOOGLE SHEETS
 // ==================================================
 
 async function refresh(quiet) {
-
-  if (!configured()) {
-    return false;
-  }
-
-  if (!authToken) {
-    return false;
-  }
+  if (!configured()) return false;
+  if (!authToken) return false;
 
   if (!quiet) {
     status("Loading...");
   }
 
   try {
-
     const data = await apiRequest({
       action: "get",
       token: authToken
@@ -819,180 +960,160 @@ async function refresh(quiet) {
     merge(data.records || []);
 
     if (!quiet) {
-
-      status(
-        "Up to date. " + records.length + " records.",
-        "ok"
-      );
-
+      status("Up to date. " + records.length + " records.", "ok");
     }
 
     return true;
 
   } catch (e) {
-
     if (e.message !== "AUTH_REQUIRED") {
-
-      status(
-        "Could not load the sheet: " + e.message,
-        "err"
-      );
-
+      status("Could not load the sheet: " + e.message, "err");
     }
 
     return false;
-
   }
-
 }
 
-
 // ==================================================
-// SAVE TO GOOGLE SHEETS
+// INDIVIDUAL SAVE TO GOOGLE SHEETS
 // ==================================================
 
-async function save() {
-
-  if (!configured()) {
-    return;
-  }
+async function saveRecord(id, btn) {
+  if (!configured()) return;
 
   if (!authToken) {
     status("Please log in first.", "err");
     return;
   }
 
-  // Send only records changed by this user.
+  const rec = records.find(r => r.id === id);
 
-  const upserts = records.filter(r =>
-    dirty.has(r.id)
-  );
-
-  const deletes = [...deleted];
-
-  if (!upserts.length && !deletes.length) {
-
-    status("Nothing new to save.");
-
+  if (!rec || !dirty.has(id)) {
     return;
   }
 
-  const btn = $("save");
+  // Capture the exact version being saved.
+  const snapshot = JSON.parse(JSON.stringify(rec));
+
+  // Get the photo selected for this specific record.
+  const selectedPhoto = pendingPhotos.get(id);
 
   btn.disabled = true;
+  btn.textContent = "Saving...";
 
-  status("Saving...");
+  status("Saving record...");
 
   try {
-
     const data = await apiRequest({
-
       action: "save",
-
       token: authToken,
-
-      upserts: upserts,
-
-      deletes: deletes
-
+      upserts: [snapshot],
+      deletes: [],
+      photoData: selectedPhoto
+        ? {
+            recordId: id,
+            dataUrl: selectedPhoto
+          }
+        : null
     });
 
     if (!data.ok) {
       throw new Error(data.error || "Save failed");
     }
 
-    // Clear pending changes only after successful save.
+    // Find the latest local version of this record.
+    const current = records.find(r => r.id === id);
 
-    dirty.clear();
+    // Check if the user edited it again while saving.
+    const unchanged =
+      current &&
+      JSON.stringify(current) === JSON.stringify(snapshot);
 
-    deleted.clear();
+    // Read the photo information returned by Apps Script.
+    const savedPhoto = data.savedPhotos && data.savedPhotos[id];
+
+    if (current && savedPhoto) {
+      current.photoFileId = savedPhoto.photoFileId || "";
+      current.photoUrl = savedPhoto.photoUrl || "";
+    }
+
+    // Remove the pending photo only after successful upload.
+    if (selectedPhoto && savedPhoto) {
+      pendingPhotos.delete(id);
+    }
+
+    // Mark the row as saved only if it has not changed again.
+    if (unchanged) {
+      dirty.delete(id);
+    }
 
     persist();
+    render();
+    filterByDate();
 
-    // Get latest records from server.
-
-    await refresh(true);
-
-    status(
-      "Saved. " + records.length +
-      " records in the sheet.",
-      "ok"
-    );
+    if (dirty.has(id)) {
+      status(
+        "Saved previous version. This record has newer unsaved changes.",
+        "err"
+      );
+    } else {
+      status("Record saved successfully.", "ok");
+    }
 
   } catch (e) {
-
     if (e.message !== "AUTH_REQUIRED") {
-
       status(
         "Save failed: " + e.message +
         ". Your changes are kept here; try again.",
         "err"
       );
 
+      btn.disabled = false;
+      btn.textContent = "Retry";
     }
-
-  } finally {
-
-    btn.disabled = false;
-
   }
-
 }
-
 
 // ==================================================
 // BUTTON EVENTS
 // ==================================================
 
-
-// Add new row.
+// ADD NEW ROW
 
 $("add").addEventListener("click", () => {
-
   const r = blank();
 
   records.push(r);
-
   dirty.add(r.id);
 
   persist();
-
   render();
+  filterByDate();
 
   const rows = $("rows").querySelectorAll("tr");
-
-  rows[rows.length - 1]
-    .querySelector("textarea")
-    .focus();
-
+  rows[rows.length - 1].querySelector("textarea").focus();
 });
 
-
-// Refresh.
+// REFRESH
 
 $("refresh").addEventListener("click", () => {
   refresh(false);
 });
 
-
-// Save.
-
-$("save").addEventListener("click", save);
-
-
-// Automatically refresh when returning to the tab.
+// AUTOMATIC REFRESH WHEN RETURNING TO TAB
 
 document.addEventListener("visibilitychange", () => {
-
   if (!document.hidden && authToken) {
     refresh(true);
   }
-
 });
 
+// ==================================================
+// DATE SEARCH
+// ==================================================
 
 function filterByDate() {
-  const selectedDate = document.getElementById("dateSearch").value;
+  const selectedDate = $("dateSearch").value;
   const rows = document.querySelectorAll("#rows tr");
 
   rows.forEach(row => {
@@ -1008,14 +1129,14 @@ function filterByDate() {
 }
 
 function clearDateSearch() {
-  document.getElementById("dateSearch").value = "";
+  $("dateSearch").value = "";
   filterByDate();
 }
+
 // ==================================================
 // END
 // ==================================================
 
 </script>
-
 </body>
 </html>
