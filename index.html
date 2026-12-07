@@ -720,95 +720,72 @@ function render() {
     const photoInput = document.createElement("input");
 photoInput.type = "file";
 photoInput.accept = "image/*";
-photoInput.removeAttribute("capture");
-photoInput.setAttribute("aria-label", "Choose a photo or take a picture");
+photoInput.style.display = "none";
 
-    const photoButton = document.createElement("button");
-    photoButton.type = "button";
-    photoButton.textContent = "Take / Choose";
+const cameraInput = document.createElement("input");
+cameraInput.type = "file";
+cameraInput.accept = "image/*";
+cameraInput.setAttribute("capture", "environment");
+cameraInput.style.display = "none";
 
-    photoButton.addEventListener("click", () => {
-      photoInput.click();
-    });
+const albumButton = document.createElement("button");
+albumButton.type = "button";
+albumButton.textContent = "Album";
 
-    photoInput.addEventListener("change", async () => {
-      const file = photoInput.files && photoInput.files[0];
-      if (!file) return;
+const cameraButton = document.createElement("button");
+cameraButton.type = "button";
+cameraButton.textContent = "Camera";
 
-      photoButton.disabled = true;
-      photoButton.textContent = "Compressing...";
+albumButton.addEventListener("click", () => {
+  photoInput.click();
+});
 
-      try {
-        const compressed = await compressPhoto(file);
+cameraButton.addEventListener("click", () => {
+  cameraInput.click();
+});
 
-        pendingPhotos.set(rec.id, compressed);
+async function handlePhotoSelection(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
 
-        dirty.add(rec.id);
-        tr.classList.add("unsaved");
+  cameraButton.disabled = true;
+  albumButton.disabled = true;
 
-        persist();
-        updateCount();
+  try {
+    const compressed = await compressPhoto(file);
 
-        render();
-        filterByDate();
+    pendingPhotos.set(rec.id, compressed);
 
-        status("Photo ready. Click Save on this row to upload it.", "ok");
+    dirty.add(rec.id);
 
-      } catch (error) {
-        status("Photo error: " + error.message, "err");
-        photoButton.disabled = false;
-        photoButton.textContent = "Take / Choose";
-      }
-    });
+    persist();
+    updateCount();
 
-    photoTd.appendChild(photoInput);
+    render();
+    filterByDate();
 
-    const pendingPhoto = pendingPhotos.get(rec.id);
+    status("Photo ready. Click Save on this row to upload it.", "ok");
 
-    if (pendingPhoto) {
-      const preview = document.createElement("img");
-      preview.src = pendingPhoto;
-      preview.alt = "Selected photo preview";
-      photoTd.appendChild(preview);
+  } catch (error) {
+    status("Photo error: " + error.message, "err");
+    cameraButton.disabled = false;
+    albumButton.disabled = false;
+  }
+}
 
-      const note = document.createElement("div");
-      note.textContent = "Not saved yet";
-      note.style.fontSize = "11px";
-      note.style.color = "var(--warn)";
-      photoTd.appendChild(note);
+photoInput.addEventListener("change", () => {
+  handlePhotoSelection(photoInput);
+});
 
-    } else if (rec.photoFileId) {
-      const preview = document.createElement("img");
+cameraInput.addEventListener("change", () => {
+  handlePhotoSelection(cameraInput);
+});
 
-      preview.src =
-        "https://drive.google.com/thumbnail?id=" +
-        encodeURIComponent(rec.photoFileId) +
-        "&sz=w300";
+photoTd.appendChild(photoInput);
+photoTd.appendChild(cameraInput);
+photoTd.appendChild(albumButton);
+photoTd.appendChild(cameraButton);
 
-      preview.alt = "Saved repair photo";
-
-      preview.onerror = () => {
-        preview.style.display = "none";
-      };
-
-      photoTd.appendChild(preview);
-
-      const link = document.createElement("a");
-      link.href = rec.photoUrl || (
-        "https://drive.google.com/file/d/" +
-        encodeURIComponent(rec.photoFileId) +
-        "/view"
-      );
-
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.className = "photo-preview-link";
-      link.textContent = "View photo";
-
-      photoTd.appendChild(link);
-    }
-
-    photoTd.appendChild(photoButton);
     tr.appendChild(photoTd);
 
     // =====================================
